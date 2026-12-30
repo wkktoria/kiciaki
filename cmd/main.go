@@ -1,6 +1,7 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"net/http"
 	"os"
@@ -10,8 +11,15 @@ import (
 	"github.com/dolmen-go/kittyimg"
 )
 
+const (
+	BaseURL = "https://cataas.com/cat"
+)
+
 func main() {
-	url := "https://cataas.com/cat?width=600&height=400&format=png"
+	text := flag.String("text", "", "text on image")
+	flag.Parse()
+
+	url := fmt.Sprintf("%s/says/%s?width=600&height=400&format=png", BaseURL, *text)
 	resp, err := http.Get(url)
 	if err != nil {
 		panic(err)
