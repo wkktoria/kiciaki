@@ -54,3 +54,8 @@ Answering `y` or `yes` saves the image to `~/Downloads/cat.png`, creating the `D
 cmd/              CLI entry point and local file saving
 internal/cataas/  cataas HTTP client
 ```
+
+## Roadmap
+
+- [ ] Allow choosing the saved image filename
+- [ ] Allow configuring the image dimensions
