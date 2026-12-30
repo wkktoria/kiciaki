@@ -17,9 +17,10 @@ const (
 
 func main() {
 	text := flag.String("text", "", "text on image")
+	mood := flag.String("mood", "", "mood of the cat")
 	flag.Parse()
 
-	url := fmt.Sprintf("%s/says/%s?width=600&height=400&format=png", BaseURL, *text)
+	url := fmt.Sprintf("%s/%s/says/%s?width=600&height=400&format=png", BaseURL, *mood, *text)
 	resp, err := http.Get(url)
 	if err != nil {
 		panic(err)
