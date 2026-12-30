@@ -6,6 +6,7 @@ A small command-line tool that fetches a cat image from [cataas.com](https://cat
 
 - [Requirements](#requirements)
 - [Build](#build)
+- [Tests](#tests)
 - [Usage](#usage)
 - [Project structure](#project-structure)
 - [Roadmap](#roadmap)
@@ -26,6 +27,22 @@ Or run directly:
 ```sh
 go run ./cmd
 ```
+
+## Tests
+
+Run the test suite:
+
+```sh
+go test ./...
+```
+
+With race detection and coverage:
+
+```sh
+go test -race -cover ./...
+```
+
+The `internal/cataas` tests use a stubbed HTTP transport, so they run offline without hitting `cataas.com`.
 
 ## Usage
 
