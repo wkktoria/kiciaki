@@ -8,7 +8,6 @@ import (
 	"log"
 	"net/http"
 	"os"
-	"path/filepath"
 
 	_ "image/png"
 
@@ -65,18 +64,8 @@ func main() {
 		return
 	}
 
-	home, err := os.UserHomeDir()
+	filename, err := saveImage(data)
 	if err != nil {
-		panic(err)
-	}
-
-	downloads := filepath.Join(home, "Downloads")
-	if err := os.MkdirAll(downloads, 0755); err != nil {
-		panic(err)
-	}
-
-	filename := filepath.Join(downloads, "cat.png")
-	if err := os.WriteFile(filename, data, 0644); err != nil {
 		panic(err)
 	}
 
