@@ -2,20 +2,16 @@ package main
 
 import (
 	"bytes"
+	"errors"
 	"flag"
 	"fmt"
-	"io"
 	"log"
-	"net/http"
 	"os"
 
 	_ "image/png"
 
 	"github.com/dolmen-go/kittyimg"
-)
-
-const (
-	BaseURL = "https://cataas.com/cat"
+	"github.com/wkktoria/kiciaki/internal/cataas"
 )
 
 func main() {
@@ -23,30 +19,10 @@ func main() {
 	mood := flag.String("mood", "", "mood of the cat")
 	flag.Parse()
 
-	var url string
-	if *text == "" && *mood == "" {
-		url = fmt.Sprintf("%s?width=600&height=400&format=png", BaseURL)
-	} else if *mood != "" {
-		url = fmt.Sprintf("%s/%s/says/%s?width=600&height=400&format=png", BaseURL, *mood, *text)
-	} else {
-		url = fmt.Sprintf("%s/says/%s?width=600&height=400&format=png", BaseURL, *text)
-	}
-
-	resp, err := http.Get(url)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	if resp.StatusCode == http.StatusNotFound {
+	data, err := cataas.Fetch(*text, *mood)
+	if errors.Is(err, cataas.ErrNotFound) {
 		log.Fatalf("could not find cat with the given mood: %s", *mood)
 	}
-
-	if resp.StatusCode != http.StatusOK {
-		panic(fmt.Sprintf("HTTP error: %s", resp.Status))
-	}
-
-	data, err := io.ReadAll(resp.Body)
 	if err != nil {
 		panic(err)
 	}
