@@ -1,11 +1,14 @@
 package main
 
 import (
+	"bytes"
 	"flag"
 	"fmt"
+	"io"
 	"log"
 	"net/http"
 	"os"
+	"path/filepath"
 
 	_ "image/png"
 
@@ -44,8 +47,38 @@ func main() {
 		panic(fmt.Sprintf("HTTP error: %s", resp.Status))
 	}
 
-	if err := kittyimg.Transcode(os.Stdout, resp.Body); err != nil {
+	data, err := io.ReadAll(resp.Body)
+	if err != nil {
+		panic(err)
+	}
+
+	if err := kittyimg.Transcode(os.Stdout, bytes.NewReader(data)); err != nil {
 		panic(err)
 	}
 	os.Stdout.WriteString("\n")
+
+	fmt.Println("save? [y]es/[n]o")
+	var save string
+	fmt.Scan(&save)
+
+	if save != "y" && save != "yes" {
+		return
+	}
+
+	home, err := os.UserHomeDir()
+	if err != nil {
+		panic(err)
+	}
+
+	downloads := filepath.Join(home, "Downloads")
+	if err := os.MkdirAll(downloads, 0755); err != nil {
+		panic(err)
+	}
+
+	filename := filepath.Join(downloads, "cat.png")
+	if err := os.WriteFile(filename, data, 0644); err != nil {
+		panic(err)
+	}
+
+	fmt.Println("image saved to:", filename)
 }
