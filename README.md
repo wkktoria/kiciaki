@@ -2,6 +2,8 @@
 
 A small command-line tool that fetches a cat image from [cataas.com](https://cataas.com), shows it in the terminal using the kitty graphics protocol, and optionally saves it to `~/Downloads/cat.png`.
 
+![Example cat image generated with kiciaki -text "kiciaki"](docs/demo.png)
+
 ## Table of Contents
 
 - [Requirements](#requirements)
@@ -78,6 +80,7 @@ Answering `y` or `yes` saves the image to `~/Downloads/cat.png`, creating the `D
 ```text
 cmd/              CLI entry point and local file saving
 internal/cataas/  cataas HTTP client
+docs/             documentation assets
 ```
 
 ## Roadmap
