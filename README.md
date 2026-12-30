@@ -2,6 +2,14 @@
 
 A small command-line tool that fetches a cat image from [cataas.com](https://cataas.com), shows it in the terminal using the kitty graphics protocol, and optionally saves it to `~/Downloads/cat.png`.
 
+## Table of Contents
+
+- [Requirements](#requirements)
+- [Build](#build)
+- [Usage](#usage)
+- [Project structure](#project-structure)
+- [Roadmap](#roadmap)
+
 ## Requirements
 
 - Go 1.27+
