@@ -14,11 +14,11 @@ const baseURL = "https://cataas.com/cat"
 
 var ErrNotFound = errors.New("cat not found")
 
-var httpClinet = &http.Client{Timeout: 30 * time.Second}
+var httpClient = &http.Client{Timeout: 30 * time.Second}
 
 // Fetch returns the PNG bytes for the given text, mood, width and height.
 func Fetch(text, mood string, width, height int) ([]byte, error) {
-	resp, err := httpClinet.Get(buildURL(text, mood, width, height))
+	resp, err := httpClient.Get(buildURL(text, mood, width, height))
 	if err != nil {
 		return nil, fmt.Errorf("fetch cat: %w", err)
 	}
