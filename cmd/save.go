@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 )
 
-func saveImage(data []byte) (string, error) {
+func saveImage(data []byte, imageName string) (string, error) {
 	home, err := os.UserHomeDir()
 	if err != nil {
 		return "", err
@@ -16,7 +16,7 @@ func saveImage(data []byte) (string, error) {
 		return "", err
 	}
 
-	filename := filepath.Join(downloads, "cat.png")
+	filename := filepath.Join(downloads, imageName+".png")
 	if err := os.WriteFile(filename, data, 0644); err != nil {
 		return "", err
 	}

@@ -40,7 +40,15 @@ func main() {
 		return
 	}
 
-	filename, err := saveImage(data)
+	fmt.Println("image name? (the default is 'cat')")
+	var imageName string
+	fmt.Scan(&imageName)
+
+	if imageName == "" {
+		imageName = "cat"
+	}
+
+	filename, err := saveImage(data, imageName)
 	if err != nil {
 		panic(err)
 	}
