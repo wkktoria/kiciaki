@@ -1,6 +1,6 @@
 # kiciaki
 
-A small command-line tool that fetches a cat image from [cataas.com](https://cataas.com), shows it in the terminal using the kitty graphics protocol, and optionally saves it to `~/Downloads/cat.png`.
+A small command-line tool that fetches a cat image from [cataas.com](https://cataas.com), shows it in the terminal using the kitty graphics protocol, and optionally saves it to `~/Downloads/<name>.png` (default `cat.png`).
 
 ![Example cat image generated with kiciaki -text "kiciaki"](docs/demo.png)
 
@@ -73,7 +73,13 @@ After the image is displayed, you are prompted:
 save? [y]es/[n]o
 ```
 
-Answering `y` or `yes` saves the image to `~/Downloads/cat.png`, creating the `Downloads` directory if needed. Existing `cat.png` files are overwritten.
+Answering `y` or `yes` asks for a file name:
+
+```text
+image name? (the default is 'cat')
+```
+
+Pressing Enter keeps the default name `cat`. The image is saved to `~/Downloads/<name>.png`, creating the `Downloads` directory if needed. Existing files with the same name are overwritten. Pressing Enter at the save prompt skips saving.
 
 ## Project structure
 
@@ -85,5 +91,5 @@ docs/             documentation assets
 
 ## Roadmap
 
-- [ ] Allow choosing the saved image filename
+- [x] Allow choosing the saved image filename
 - [ ] Allow configuring the image dimensions
