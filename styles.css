@@ -138,6 +138,7 @@ h1 {
 
 .copy {
   flex-shrink: 0;
+  width: 4.5rem;
   padding: 0.4rem 0.7rem;
   border: 1px solid rgb(245 240 234 / 0.18);
   border-radius: 8px;
