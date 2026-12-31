@@ -58,6 +58,8 @@ Flags:
 | --- | --- |
 | `-text string` | Text to place on the cat image |
 | `-mood string` | Cat mood to request |
+| `-width int` | Width of the image (default `600`) |
+| `-height int` | Height of the image (default `400`) |
 
 Examples:
 
@@ -65,6 +67,7 @@ Examples:
 kiciaki
 kiciaki -text "hello"
 kiciaki -mood happy -text "nice day"
+kiciaki -width 800 -height 600
 ```
 
 After the image is displayed, you are prompted:
@@ -92,4 +95,4 @@ docs/             documentation assets
 ## Roadmap
 
 - [x] Allow choosing the saved image filename
-- [ ] Allow configuring the image dimensions
+- [x] Allow configuring the image dimensions
