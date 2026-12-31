@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bufio"
 	"bytes"
 	"errors"
 	"flag"
@@ -32,17 +33,19 @@ func main() {
 	}
 	os.Stdout.WriteString("\n")
 
+	input := bufio.NewScanner(os.Stdin)
+
 	fmt.Println("save? [y]es/[n]o")
-	var save string
-	fmt.Scan(&save)
+	input.Scan()
+	save := input.Text()
 
 	if save != "y" && save != "yes" {
 		return
 	}
 
 	fmt.Println("image name? (the default is 'cat')")
-	var imageName string
-	fmt.Scan(&imageName)
+	input.Scan()
+	imageName := input.Text()
 
 	if imageName == "" {
 		imageName = "cat"
