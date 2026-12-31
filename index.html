@@ -3,47 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fetch a cat from cataas.com and render it inline in your terminal.">
+  <meta name="theme-color" content="#f7f5f2">
   <title>kiciaki</title>
   <style>
     :root {
-      --bg: #faf8f5;
-      --ink: #1f1b16;
-      --muted: #7a7168;
+      --bg: #f7f5f2;
+      --surface: #fffdfb;
+      --ink: #1c1917;
+      --muted: #6b6259;
       --border: #e7e0d8;
       --accent: #c2410c;
-      --code-bg: #1f1b16;
+      --accent-soft: #fef3ec;
+      --code-bg: #1c1917;
       --code-ink: #f5f0ea;
     }
 
     * { box-sizing: border-box; }
 
+    html { -webkit-text-size-adjust: 100%; }
+
     body {
       margin: 0;
-      background: var(--bg);
+      background:
+        radial-gradient(60rem 32rem at 50% -14rem, #ffedd5 0%, transparent 70%),
+        var(--bg);
       color: var(--ink);
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-feature-settings: "cv02", "cv03", "cv04";
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
-    main, header, footer {
-      max-width: 44rem;
-      margin: 0 auto;
-      padding: 0 1.25rem;
+    a {
+      color: var(--accent);
+      text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+      text-underline-offset: 0.15em;
+      transition: text-decoration-color 0.15s ease;
     }
 
-    header { padding-top: 4rem; padding-bottom: 2.5rem; }
+    a:hover { text-decoration-color: currentColor; }
 
-    h1 {
-      font-size: clamp(2.2rem, 5vw, 3.2rem);
-      letter-spacing: -0.04em;
-      line-height: 1.05;
-      margin: 0 0 1rem;
-    }
-
-    .lead {
-      color: var(--muted);
-      font-size: 1.1rem;
-      margin: 0 0 2rem;
+    a:focus-visible,
+    .copy:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
     code {
@@ -51,132 +55,297 @@
       font-size: 0.9em;
     }
 
-    figure {
-      margin: 0 0 3rem;
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 64rem;
+      margin: 0 auto;
+      padding: 1.25rem;
+      font-size: 0.9rem;
     }
 
-    figure img {
-      display: block;
-      width: 100%;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    figcaption {
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 0.5rem;
-    }
-
-    section {
-      padding: 2rem 0;
-      border-top: 1px solid var(--border);
-    }
-
-    h2 {
-      font-size: 1.1rem;
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-weight: 600;
-      margin: 0 0 1rem;
+      text-decoration: none;
     }
 
-    p { margin: 0 0 1rem; color: var(--muted); }
-    p:last-child { margin-bottom: 0; }
+    .logo::before {
+      content: "";
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: var(--accent);
+    }
 
-    pre {
+    nav a:not(.logo) { color: var(--muted); text-decoration: none; }
+    nav a:not(.logo):hover { color: var(--ink); }
+
+    header {
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: 4.5rem 1.25rem 3rem;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin: 0 0 1.25rem;
+      padding: 0.3rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--surface) 80%, transparent);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2.75rem, 7vw, 4.5rem);
+      letter-spacing: -0.05em;
+      line-height: 0.98;
+      margin: 0 0 1.25rem;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.15rem;
+      max-width: 36rem;
+      margin: 0 auto 2rem;
+    }
+
+    .lead code { color: var(--ink); }
+
+    .install {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      max-width: 100%;
+      width: fit-content;
+      margin: 0 auto 1rem;
+      padding: 0.55rem 0.6rem 0.55rem 1.1rem;
+      border-radius: 12px;
       background: var(--code-bg);
       color: var(--code-ink);
-      border-radius: 10px;
-      padding: 1rem 1.25rem;
+      box-shadow: 0 12px 30px -14px rgb(28 25 23 / 0.5);
+      text-align: left;
+    }
+
+    .install code {
       overflow-x: auto;
-      font-size: 0.9rem;
-      line-height: 1.7;
-      margin: 0 0 1.5rem;
-    }
-
-    pre code { font-size: inherit; }
-    .comment { color: #9c9086; }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.95rem;
-    }
-
-    td {
-      padding: 0.55rem 0;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    tr:last-child td { border-bottom: none; }
-
-    td:first-child {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       white-space: nowrap;
-      width: 11rem;
+      font-size: 0.88rem;
+      padding: 0.25rem 0;
+    }
+
+    .copy {
+      flex-shrink: 0;
+      padding: 0.4rem 0.7rem;
+      border: 1px solid rgb(245 240 234 / 0.18);
+      border-radius: 8px;
+      background: rgb(245 240 234 / 0.08);
+      color: var(--code-ink);
+      font: inherit;
+      font-size: 0.75rem;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .copy:hover { background: rgb(245 240 234 / 0.16); }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin: 0;
+    }
+
+    .demo {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .demo img {
+      display: block;
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow:
+        0 1px 2px rgb(28 25 23 / 0.04),
+        0 24px 50px -24px rgb(28 25 23 / 0.3);
+    }
+
+    .demo figcaption {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 0.75rem;
+      text-align: center;
+    }
+
+    .demo code {
+      padding: 0.12rem 0.35rem;
+      border-radius: 5px;
+      background: var(--accent-soft);
       color: var(--accent);
     }
 
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      max-width: 64rem;
+      margin: 0 auto;
+      padding: 4rem 1.25rem 2rem;
+    }
+
+    .card {
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--surface) 75%, transparent);
+      box-shadow: 0 1px 2px rgb(28 25 23 / 0.03);
+    }
+
+    .card h2 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin: 0 0 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0 0 1rem;
+    }
+
+    .card p:last-child { margin-bottom: 0; }
+
+    .card code {
+      padding: 0.12rem 0.35rem;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .snippet {
+      margin: 0;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      font-size: 0.78rem;
+      line-height: 1.9;
+      overflow-x: auto;
+    }
+
+    .snippet code { padding: 0; background: none; color: inherit; }
+    .comment { color: #9c9086; }
+
     footer {
-      padding-top: 2rem;
-      padding-bottom: 3rem;
+      display: flex;
+      justify-content: space-between;
+      max-width: 64rem;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
       color: var(--muted);
       font-size: 0.85rem;
     }
 
-    footer a { color: inherit; }
+    footer a { color: inherit; text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+
+    @media (max-width: 760px) {
+      .features { grid-template-columns: 1fr; padding-top: 3rem; }
+    }
+
+    @media (max-width: 520px) {
+      header { padding-top: 3rem; }
+      .install { width: 100%; border-radius: 12px; }
+      .install code { font-size: 0.78rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
   </style>
 </head>
 <body>
+  <nav>
+    <a class="logo" href="#">kiciaki</a>
+    <a href="https://github.com/wkktoria/kiciaki">GitHub</a>
+  </nav>
+
   <header>
+    <p class="eyebrow">Go CLI · kitty graphics protocol</p>
     <h1>Cats in your terminal.</h1>
     <p class="lead">
       kiciaki fetches a cat from <a href="https://cataas.com">cataas.com</a>,
-      renders it inline with the kitty graphics protocol, and lets you keep it
-      in <code>~/Downloads</code> if it makes you smile.
+      renders it inline, and lets you keep it in <code>~/Downloads</code>
+      if it makes you smile.
     </p>
-    <figure>
-      <img src="docs/demo.png" alt="A cat image with the word kiciaki over it">
-      <figcaption>One command, one cat: <code>kiciaki -text "kiciaki"</code></figcaption>
-    </figure>
+    <div class="install">
+      <code id="install">go install github.com/wkktoria/kiciaki/cmd/kiciaki@latest</code>
+      <button class="copy" type="button" data-copy="install">Copy</button>
+    </div>
+    <p class="meta">Needs Go 1.27+ and a terminal that speaks the kitty graphics protocol.</p>
   </header>
 
-  <main>
-    <section>
-      <h2>Install</h2>
-      <pre><code>go install github.com/wkktoria/kiciaki/cmd/kiciaki@latest</code></pre>
-      <p>You'll need Go 1.27+ and a terminal that speaks the kitty graphics protocol.</p>
+  <figure class="demo">
+    <img src="docs/demo.png" alt="A cat image with the word meow over it">
+    <figcaption>One command, one cat: <code>kiciaki -text "meow"</code></figcaption>
+  </figure>
+
+  <main class="features">
+    <section class="card">
+      <h2>Say something</h2>
+      <p>Add text or ask cataas for a mood.</p>
+      <pre class="snippet"><code>kiciaki                <span class="comment"># surprise cat</span>
+kiciaki -text "hello"  <span class="comment"># say something</span>
+kiciaki -mood happy    <span class="comment"># ask for a mood</span></code></pre>
     </section>
 
-    <section>
-      <h2>Make it yours</h2>
-      <pre><code>kiciaki                          <span class="comment"># a surprise cat</span>
-kiciaki -text "hello"            <span class="comment"># say something</span>
-kiciaki -mood happy              <span class="comment"># ask for a mood</span>
-kiciaki -width 800 -height 600   <span class="comment"># pick a size</span></code></pre>
-      <table>
-        <tbody>
-          <tr><td>-text string</td><td>Words to print on the image</td></tr>
-          <tr><td>-mood string</td><td>Vibe to ask cataas for</td></tr>
-          <tr><td>-width int</td><td>Image width in pixels, default 600</td></tr>
-          <tr><td>-height int</td><td>Image height in pixels, default 400</td></tr>
-        </tbody>
-      </table>
+    <section class="card">
+      <h2>Pick a size</h2>
+      <p>Width defaults to <code>600</code>, height to <code>400</code>.</p>
+      <pre class="snippet"><code>kiciaki -width 800 -height 600</code></pre>
     </section>
 
-    <section>
+    <section class="card">
       <h2>Keep a copy</h2>
       <p>
-        kiciaki asks whether to save the image. Say <code>y</code>, name the file,
-        and it lands at <code>~/Downloads/&lt;name&gt;.png</code> — or just press
-        Enter to keep the default <code>cat</code>. Press Enter without saying yes
-        to let the cat go.
+        Say <code>y</code>, name the file, and it lands at
+        <code>~/Downloads/&lt;name&gt;.png</code>. Press Enter to keep the
+        default <code>cat</code>.
       </p>
     </section>
   </main>
 
   <footer>
+    <span>kiciaki</span>
     <a href="README.md">README</a>
   </footer>
+
+  <script>
+    document.querySelectorAll("[data-copy]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const source = document.getElementById(button.dataset.copy);
+        try {
+          await navigator.clipboard.writeText(source.textContent.trim());
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Failed";
+        }
+        setTimeout(() => { button.textContent = "Copy"; }, 1500);
+      });
+    });
+  </script>
 </body>
 </html>

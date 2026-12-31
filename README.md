@@ -2,7 +2,7 @@
 
 A small command-line tool that fetches a cat image from [cataas.com](https://cataas.com), shows it in the terminal using the kitty graphics protocol, and optionally saves it to `~/Downloads/<name>.png` (default `cat.png`).
 
-![Example cat image generated with kiciaki -text "kiciaki"](docs/demo.png)
+![Example cat image generated with kiciaki -text "meow"](docs/demo.png)
 
 ## Table of Contents
 
