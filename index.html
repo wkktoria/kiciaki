@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kiciaki</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --ink: #1f1b16;
+      --muted: #7a7168;
+      --border: #e7e0d8;
+      --accent: #c2410c;
+      --code-bg: #1f1b16;
+      --code-ink: #f5f0ea;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    main, header, footer {
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    header { padding-top: 4rem; padding-bottom: 2.5rem; }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin: 0 0 1rem;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin: 0 0 2rem;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+    }
+
+    figure {
+      margin: 0 0 3rem;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    figcaption {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    section {
+      padding: 2rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 0 0 1rem;
+    }
+
+    p { margin: 0 0 1rem; color: var(--muted); }
+    p:last-child { margin-bottom: 0; }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      overflow-x: auto;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin: 0 0 1.5rem;
+    }
+
+    pre code { font-size: inherit; }
+    .comment { color: #9c9086; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    td {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    td:first-child {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: nowrap;
+      width: 11rem;
+      color: var(--accent);
+    }
+
+    footer {
+      padding-top: 2rem;
+      padding-bottom: 3rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer a { color: inherit; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Cats in your terminal.</h1>
+    <p class="lead">
+      kiciaki fetches a cat from <a href="https://cataas.com">cataas.com</a>,
+      renders it inline with the kitty graphics protocol, and lets you keep it
+      in <code>~/Downloads</code> if it makes you smile.
+    </p>
+    <figure>
+      <img src="docs/demo.png" alt="A cat image with the word kiciaki over it">
+      <figcaption>One command, one cat: <code>kiciaki -text "kiciaki"</code></figcaption>
+    </figure>
+  </header>
+
+  <main>
+    <section>
+      <h2>Install</h2>
+      <pre><code>go build -o kiciaki ./cmd
+<span class="comment"># or just</span>
+go run ./cmd</code></pre>
+      <p>You'll need Go 1.27+ and a terminal that speaks the kitty graphics protocol.</p>
+    </section>
+
+    <section>
+      <h2>Make it yours</h2>
+      <pre><code>kiciaki                          <span class="comment"># a surprise cat</span>
+kiciaki -text "hello"            <span class="comment"># say something</span>
+kiciaki -mood happy              <span class="comment"># ask for a mood</span>
+kiciaki -width 800 -height 600   <span class="comment"># pick a size</span></code></pre>
+      <table>
+        <tbody>
+          <tr><td>-text string</td><td>Words to print on the image</td></tr>
+          <tr><td>-mood string</td><td>Vibe to ask cataas for</td></tr>
+          <tr><td>-width int</td><td>Image width in pixels, default 600</td></tr>
+          <tr><td>-height int</td><td>Image height in pixels, default 400</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Keep a copy</h2>
+      <p>
+        kiciaki asks whether to save the image. Say <code>y</code>, name the file,
+        and it lands at <code>~/Downloads/&lt;name&gt;.png</code> — or just press
+        Enter to keep the default <code>cat</code>. Press Enter without saying yes
+        to let the cat go.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="README.md">README</a>
+  </footer>
+</body>
+</html>
