@@ -7,7 +7,7 @@ A small command-line tool that fetches a cat image from [cataas.com](https://cat
 ## Table of Contents
 
 - [Requirements](#requirements)
-- [Build](#build)
+- [Install](#install)
 - [Tests](#tests)
 - [Usage](#usage)
 - [Project structure](#project-structure)
@@ -18,16 +18,16 @@ A small command-line tool that fetches a cat image from [cataas.com](https://cat
 - Go 1.27+
 - A terminal that supports the kitty graphics protocol (for example, kitty)
 
-## Build
+## Install
 
 ```sh
-go build -o kiciaki ./cmd
+go install github.com/wkktoria/kiciaki/cmd/kiciaki@latest
 ```
 
-Or run directly:
+Or run it from a clone without installing:
 
 ```sh
-go run ./cmd
+go run ./cmd/kiciaki
 ```
 
 ## Tests
@@ -87,7 +87,7 @@ Pressing Enter keeps the default name `cat`. The image is saved to `~/Downloads/
 ## Project structure
 
 ```text
-cmd/              CLI entry point and local file saving
+cmd/kiciaki/      CLI entry point and local file saving
 internal/cataas/  cataas HTTP client
 docs/             documentation assets
 ```
