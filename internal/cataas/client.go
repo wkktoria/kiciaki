@@ -6,6 +6,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"strconv"
 	"time"
 )
 
@@ -15,9 +16,9 @@ var ErrNotFound = errors.New("cat not found")
 
 var httpClinet = &http.Client{Timeout: 30 * time.Second}
 
-// Fetch returns the PNG bytes for the given text and mood.
-func Fetch(text, mood string) ([]byte, error) {
-	resp, err := httpClinet.Get(buildURL(text, mood))
+// Fetch returns the PNG bytes for the given text, mood, width and height.
+func Fetch(text, mood string, width, height int) ([]byte, error) {
+	resp, err := httpClinet.Get(buildURL(text, mood, width, height))
 	if err != nil {
 		return nil, fmt.Errorf("fetch cat: %w", err)
 	}
@@ -37,7 +38,7 @@ func Fetch(text, mood string) ([]byte, error) {
 	return data, nil
 }
 
-func buildURL(text, mood string) string {
+func buildURL(text, mood string, width, height int) string {
 	u := baseURL
 	switch {
 	case mood != "":
@@ -45,5 +46,6 @@ func buildURL(text, mood string) string {
 	case text != "":
 		u += "/says/" + url.PathEscape(text)
 	}
-	return u + "?width=600&height=400&format=png"
+	return u + "?width=" + strconv.Itoa(width) + "&height=" + strconv.Itoa(height) + "&format=png"
+
 }

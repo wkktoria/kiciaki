@@ -18,9 +18,11 @@ import (
 func main() {
 	text := flag.String("text", "", "text on image")
 	mood := flag.String("mood", "", "mood of the cat")
+	width := flag.Int("width", 600, "width of the image")
+	height := flag.Int("height", 400, "height of the image")
 	flag.Parse()
 
-	data, err := cataas.Fetch(*text, *mood)
+	data, err := cataas.Fetch(*text, *mood, *width, *height)
 	if errors.Is(err, cataas.ErrNotFound) {
 		log.Fatalf("could not find cat with the given mood: %s", *mood)
 	}
