@@ -14,9 +14,9 @@ func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) { retu
 
 func withTransport(t *testing.T, fn roundTripFunc) {
 	t.Helper()
-	old := httpClinet
-	httpClinet = &http.Client{Transport: fn}
-	t.Cleanup(func() { httpClinet = old })
+	old := httpClient
+	httpClient = &http.Client{Transport: fn}
+	t.Cleanup(func() { httpClient = old })
 }
 
 func TestFetchSuccess(t *testing.T) {
@@ -30,7 +30,7 @@ func TestFetchSuccess(t *testing.T) {
 		}, nil
 	})
 
-	got, err := Fetch("hi", "happy")
+	got, err := Fetch("hi", "happy", 800, 600)
 	if err != nil {
 		t.Fatalf("Fetch error: %v", err)
 	}
@@ -40,7 +40,7 @@ func TestFetchSuccess(t *testing.T) {
 	if gotMethod != http.MethodGet {
 		t.Errorf("method = %q, want GET", gotMethod)
 	}
-	if want := buildURL("hi", "happy"); gotURL != want {
+	if want := "https://cataas.com/cat/happy/says/hi?width=800&height=600&format=png"; gotURL != want {
 		t.Errorf("url = %q, want %q", gotURL, want)
 	}
 }
@@ -77,7 +77,7 @@ func TestFetchErrorResponses(t *testing.T) {
 				}, nil
 			})
 
-			_, err := Fetch("", "")
+			_, err := Fetch("", "", 600, 400)
 			if tt.wantErr != nil {
 				if !errors.Is(err, tt.wantErr) {
 					t.Fatalf("err = %v, want %v", err, tt.wantErr)
@@ -97,7 +97,7 @@ func TestFetchTransportError(t *testing.T) {
 		return nil, boom
 	})
 
-	if _, err := Fetch("", ""); !errors.Is(err, boom) {
+	if _, err := Fetch("", "", 600, 400); !errors.Is(err, boom) {
 		t.Fatalf("err = %v, want wrapped boom", err)
 	}
 }
@@ -116,7 +116,7 @@ func TestFetchBodyReadError(t *testing.T) {
 		}, nil
 	})
 
-	_, err := Fetch("", "")
+	_, err := Fetch("", "", 600, 400)
 	if err == nil || !strings.Contains(err.Error(), "read failed") {
 		t.Fatalf("err = %v, want read failure", err)
 	}
@@ -124,37 +124,57 @@ func TestFetchBodyReadError(t *testing.T) {
 
 func TestBuildURL(t *testing.T) {
 	tests := []struct {
-		name string
-		text string
-		mood string
-		want string
+		name   string
+		text   string
+		mood   string
+		width  int
+		height int
+		want   string
 	}{
 		{
-			name: "no text or mood",
-			want: "https://cataas.com/cat?width=600&height=400&format=png",
+			name:   "no text or mood",
+			width:  600,
+			height: 400,
+			want:   "https://cataas.com/cat?width=600&height=400&format=png",
 		},
 		{
-			name: "text only",
-			text: "hello",
-			want: "https://cataas.com/cat/says/hello?width=600&height=400&format=png",
+			name:   "text only",
+			text:   "hello",
+			width:  600,
+			height: 400,
+			want:   "https://cataas.com/cat/says/hello?width=600&height=400&format=png",
 		},
 		{
-			name: "mood only",
-			mood: "happy",
-			want: "https://cataas.com/cat/happy/says/?width=600&height=400&format=png",
+			name:   "mood only",
+			mood:   "happy",
+			width:  600,
+			height: 400,
+			want:   "https://cataas.com/cat/happy/says/?width=600&height=400&format=png",
 		},
 		{
-			name: "text and mood escaped",
-			text: "nice day",
-			mood: "happy",
-			want: "https://cataas.com/cat/happy/says/nice%20day?width=600&height=400&format=png",
+			name:   "text and mood escaped",
+			text:   "nice day",
+			mood:   "happy",
+			width:  600,
+			height: 400,
+			want:   "https://cataas.com/cat/happy/says/nice%20day?width=600&height=400&format=png",
+		},
+		{
+			name:   "custom dimensions",
+			width:  1920,
+			height: 1080,
+			want:   "https://cataas.com/cat?width=1920&height=1080&format=png",
+		},
+		{
+			name: "zero dimensions",
+			want: "https://cataas.com/cat?width=0&height=0&format=png",
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if got := buildURL(tt.text, tt.mood); got != tt.want {
-				t.Errorf("buildURL(%q, %q) = %q, want %q", tt.text, tt.mood, got, tt.want)
+			if got := buildURL(tt.text, tt.mood, tt.width, tt.height); got != tt.want {
+				t.Errorf("buildURL(%q, %q, %d, %d) = %q, want %q", tt.text, tt.mood, tt.width, tt.height, got, tt.want)
 			}
 		})
 	}
